@@ -7,21 +7,23 @@ function App() {
 
   const {message, setMessage, handleSubmit, messageList} = useChat()
   console.log("messageList:", messageList);
+
   return (
-    <div className="flex justify-center items-center h-screen">
-      <div className="flex flex-col justify-between border w-140 h-190 rounded-xl">
+    <div className="flex justify-center items-center h-screen "> {/* Background Div */}
+
+      <div className="flex flex-col justify-between border border-gray-500 w-140 h-190 bg-white rounded-md">
         {/*     FIRST    */}
-        <div className="w-full h-20 border border-blue-500">
-          BookStore Assistant
+        <div className="flex justify-center items-center w-[95%] h-20 bg-linear-to-r from-lime-900 to-lime-800 rounded-xl mx-auto mt-2">
+          <span className="">Lexi - Bookstore Assistant</span>
         </div>
 
         {/*     MIDDLE    */}
-        <div className="border border-green-500 h-150 overflow-y-auto">
+        <div className="flex flex-col gap-3 h-150 overflow-y-auto pt-5 mx-2">
           {messageList.map((m, i) => {
             return (
               <div
                 key={i}
-                className={m.role == "user" ? "text-right" : "text-left"}
+                className={`max-w-3/4  rounded-lg w-fit p-3 ${m.role == "user" ? "ml-auto bg-lime-900 text-white/90" : "mr-auto bg-gray-200"}`}
               >
                 {m.text}
               </div>
@@ -30,12 +32,12 @@ function App() {
         </div>
 
         {/*     LAST    */}
-        <div className="flex justify-between border border-red-500 h-20">
+        <div className="flex justify-between h-20 border-t border-gray-200">
           <form className="flex items-center" onSubmit={handleSubmit}>
             <input
-              className="border w-130 h-15"
+              className="pl-3 w-130 h-full focus:outline-none"
               type="text"
-              placeholder="How may I help you?"
+              placeholder="Write a message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             ></input>
