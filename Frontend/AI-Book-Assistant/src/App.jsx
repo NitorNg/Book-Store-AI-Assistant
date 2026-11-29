@@ -2,6 +2,7 @@ import React from "react";
 import useChat from '../hooks/useChat.js'
 import "./index.css";
 import { IoArrowUp } from "react-icons/io5";
+import { GoDotFill } from "react-icons/go";
 
 function App() {
 
@@ -13,19 +14,37 @@ function App() {
 
       <div className="flex flex-col justify-between w-120 h-190 bg-white rounded-3xl overflow-hidden">
         {/*     FIRST    */}
-        <div className="flex justify-center items-center w-full h-25 bg-linear-to-r from-[#2F5233] to-[#3F6B43]  mx-auto">
-          <span className="text-white font-bold">Lexi - Bookstore Assistant</span>
+        <div className="flex justify-start items-center w-full h-25 bg-linear-to-r from-[#2F5233] to-[#3F6B43] mx-auto gap-3 pl-4">
+          <img src="./public/lexi.png" className="w-15 bg-white rounded-full"></img>
+
+          <div className="flex flex-col">
+          <span className="text-white font-base text-xl font-semibold">Lexi</span>
+          <div className="flex items-center">
+            <GoDotFill color="#8BE39A"/>
+            <div className="text-white text-sm"> Online Bookstore Assistant</div>
+          </div>
+
+          </div>
         </div>
 
         {/*     MIDDLE    */}
         <div className="flex flex-col gap-4 h-150 overflow-y-auto py-5 px-4 bg-[#F7F8F4]">
           {messageList.map((m, i) => {
             return (
+              <div className="flex">
+
+                {m.role == "assistant" ? 
+              <div> 
+                <img src="./public/lexi.png" className="w-11"></img>
+              </div> : ""}
+
               <div
                 key={i}
-                className={`max-w-[70%] font-light rounded-2xl w-fit p-3 text-sm ${m.role == "user" ? "ml-auto bg-[#2F5233] text-white/90 rounded-br-none" : "mr-auto bg-[#EEF0EA] text-[#1B2418] rounded-bl-none"}`}
-              >
+                className={`max-w-[70%] font-light rounded-2xl w-fit p-3 text-base ${m.role == "user" ? "ml-auto bg-[#2F5233] text-white rounded-br-none" : "mr-auto bg-[#EEF0EA] text-[#1B2418] rounded-bl-none"}`}
+                >
+                
                 {m.text}
+              </div>
               </div>
             );
           })}
