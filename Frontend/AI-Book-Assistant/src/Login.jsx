@@ -1,32 +1,36 @@
 import React from "react";
-import useLogin from "../hooks/useLogin.js"
+import useLogin from "../hooks/useLogin.js";
 
 export default function Login() {
-  const { setEmail, setPassword, handleLogin} = useLogin()
-  
+  const { setEmail, setPassword, handleLogin } = useLogin();
+
   return (
-    <div>
-      <form onSubmit={handleLogin} className="border w-50" id="login">
-        <label htmlFor="email">Email:</label>
+    <div className="flex flex-col justify-center items-center h-screen">
+
+      <form onSubmit={handleLogin} className=" flex flex-col gap-4 shadow-lg w-100 h-150 bg-[#F7F8F4] px-6 pt-8 rounded-4xl" id="login">
+        
+
+          <h1 className="font-bold text-2xl self-center"> Welcome! </h1>  
+          <h2 className="font-light">Login to chat with our assistant</h2>
+
+
         <input
+          className="shadow-md rounded-3xl pl-5 py-4 bg-white"
           id="email"
           type="email"
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="John@gmail.com"
+          placeholder="Email"
         ></input>
 
-        <label htmlFor="password"> Password:</label>
         <input
+          className="shadow-md rounded-3xl pl-5 py-4 bg-white"
           id="password"
           type="password"
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="123456789@"
+          placeholder="Password"
         ></input>
+          <button form="login" className="border w-fit mx-auto text-white bg-[#2F5233] px-5 py-4 rounded-2xl" type="submit">Login</button>
       </form>
-      <button form="login" className="border border-red-500 " type="submit">
-        {" "}
-        Login
-      </button>
     </div>
   );
 }

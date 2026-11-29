@@ -40,12 +40,16 @@ function Register() {
         }
     }
   return (
-    <div>
-        <form onSubmit={handleRegister} id="register">
+    <div className="flex flex-col justify-center items-center h-screen">
+        <form onSubmit={handleRegister} id="register" className=" flex flex-col gap-4 shadow-lg w-100 h-150 bg-[#F7F8F4] px-6 pt-8 rounded-4xl">
+
+            <h1 className="font-bold text-2xl self-center"> Welcome! </h1>  
+            <h2 className="font-light">Register to create an account</h2>
+
             <label htmlFor="username">Username:</label>
             <input
             value={username}
-            className='border'
+            className="shadow-md rounded-3xl pl-5 py-4 bg-white"
             id="username"
             type='text'
             onChange={(e) => setUserName(e.target.value)}
@@ -55,7 +59,7 @@ function Register() {
             <label htmlFor="email">Email:</label>
             <input
             value={email}
-            className='border'
+            className="shadow-md rounded-3xl pl-5 py-4 bg-white"
             id="email"
             type="email"
             onChange={(e) => setEmail(e.target.value)}
@@ -65,16 +69,18 @@ function Register() {
             <label htmlFor="password">Password:</label>
             <input
             value={password}
-            className='border'
+            className="shadow-md rounded-3xl pl-5 py-4 bg-white"
             id="password"
             type="password"
             minLength={7}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="12345"
-            ></input>
+            ></input> 
+
+            <button form="register" className="border w-fit mx-auto text-white bg-[#2F5233] px-5 py-4 rounded-2xl" type="submit"> Register</button>
+
         </form>
 
-        <button form="register" className='border' type="submit"> Register</button>
     </div>
   )
 }
