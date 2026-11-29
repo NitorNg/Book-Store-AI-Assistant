@@ -1,7 +1,7 @@
 import React from "react";
 import useChat from '../hooks/useChat.js'
 import "./index.css";
-import { IoIosSend } from "react-icons/io";
+import { IoArrowUp } from "react-icons/io5";
 
 function App() {
 
@@ -9,21 +9,21 @@ function App() {
   console.log("messageList:", messageList);
 
   return (
-    <div className="flex justify-center items-center h-screen "> {/* Background Div */}
+    <div className="flex justify-center items-center h-screen bg-gray-100"> {/* Background Div */}
 
-      <div className="flex flex-col justify-between border border-gray-500 w-140 h-190 bg-white rounded-md">
+      <div className="flex flex-col justify-between w-120 h-190 bg-white rounded-3xl overflow-hidden">
         {/*     FIRST    */}
-        <div className="flex justify-center items-center w-[95%] h-20 bg-linear-to-r from-lime-900 to-lime-800 rounded-xl mx-auto mt-2">
-          <span className="">Lexi - Bookstore Assistant</span>
+        <div className="flex justify-center items-center w-full h-25 bg-linear-to-r from-[#2F5233] to-[#3F6B43]  mx-auto">
+          <span className="text-white font-bold">Lexi - Bookstore Assistant</span>
         </div>
 
         {/*     MIDDLE    */}
-        <div className="flex flex-col gap-3 h-150 overflow-y-auto pt-5 mx-2">
+        <div className="flex flex-col gap-4 h-150 overflow-y-auto py-5 px-4 bg-[#F7F8F4]">
           {messageList.map((m, i) => {
             return (
               <div
                 key={i}
-                className={`max-w-3/4  rounded-lg w-fit p-3 ${m.role == "user" ? "ml-auto bg-lime-900 text-white/90" : "mr-auto bg-gray-200"}`}
+                className={`max-w-[70%] font-light rounded-2xl w-fit p-3 text-sm ${m.role == "user" ? "ml-auto bg-[#2F5233] text-white/90 rounded-br-none" : "mr-auto bg-[#EEF0EA] text-[#1B2418] rounded-bl-none"}`}
               >
                 {m.text}
               </div>
@@ -32,17 +32,17 @@ function App() {
         </div>
 
         {/*     LAST    */}
-        <div className="flex justify-between h-20 border-t border-gray-200">
+        <div className="flex justify-between h-20 border-t border-gray-200 bg-white ">
           <form className="flex items-center" onSubmit={handleSubmit}>
             <input
-              className="pl-3 w-130 h-full focus:outline-none"
+              className="pl-5 w-[24rem] p-4 focus:outline-none bg-[#E3E7DF] rounded-full ml-6 mr-4"
               type="text"
               placeholder="Write a message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             ></input>
-            <button type="submit">
-              <IoIosSend size={39} />
+            <button type="submit" className="rounded-full p-3 bg-[#2F5233] ">
+              <IoArrowUp size={25} color="white"/>
             </button>
           </form>
         </div>
