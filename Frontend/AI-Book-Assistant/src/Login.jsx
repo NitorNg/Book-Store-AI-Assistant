@@ -13,7 +13,7 @@ export default function Login() {
           <h1 className="font-bold text-2xl self-center"> Welcome! </h1>  
           <h2 className="font-light">Login to chat with our assistant</h2>
 
-
+        <label htmlFor="email">Email:</label>
         <input
           className="shadow-md rounded-3xl pl-5 py-4 bg-white"
           id="email"
@@ -21,7 +21,8 @@ export default function Login() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
         ></input>
-
+        
+        <label htmlFor="password">Password:</label>
         <input
           className="shadow-md rounded-3xl pl-5 py-4 bg-white"
           id="password"
