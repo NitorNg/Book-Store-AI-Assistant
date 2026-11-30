@@ -1,6 +1,5 @@
 import re
 
-
 def extract_order_number(message):
     match = re.search(r"\bbk\d+\b", message, re.IGNORECASE)
 

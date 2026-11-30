@@ -25,6 +25,7 @@ class Policy(Base):
 
 class Orders(Base):
     __tablename__ = "orders"
+    user_id: Mapped[int] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
     id: Mapped[int] = mapped_column(primary_key=True)
     order_number: Mapped[str] = mapped_column(String(50), unique=True)
     customer_phone: Mapped[str] = mapped_column(String(30))
