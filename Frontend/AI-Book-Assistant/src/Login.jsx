@@ -30,6 +30,7 @@ export default function Login() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
         ></input>
+          <div><span>Dont Have an Account? </span> <a href="http://localhost:5173/register" className="font-light underline text-gray-700">Register Here</a></div>
           <button form="login" className="border w-fit mx-auto text-white bg-[#2F5233] px-5 py-4 rounded-2xl" type="submit">Login</button>
       </form>
     </div>
