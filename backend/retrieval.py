@@ -12,6 +12,7 @@ BOOK_STOCK = "stock"
 BOOK_PRICE = "price"        # set to None if Book has no price column
 POLICY_TOPIC = "topic"      # e.g. "returns", "shipping"
 POLICY_TEXT = "content"     # the 2-3 sentence policy text
+BOOK_DESCRIPTION = "description"
 # -----------------------------------------------
 
 # Words customers use -> the policy topic they mean
@@ -39,10 +40,15 @@ def _book_line(book):
     author = getattr(book, BOOK_AUTHOR)
     genre = getattr(book, BOOK_GENRE)
     stock = getattr(book, BOOK_STOCK)
+    description = getattr(book, BOOK_DESCRIPTION, None)
+
     line = f"Book: {title} by {author} ({genre})"
+    
     if BOOK_PRICE and getattr(book, BOOK_PRICE, None) is not None:
         line += f", ${float(getattr(book, BOOK_PRICE)):.2f}"
     line += f", in stock ({stock} left)" if stock and stock > 0 else ", out of stock"
+    if description:
+        line += f"Description: {description}"
     return line
 
 

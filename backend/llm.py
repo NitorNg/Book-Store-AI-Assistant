@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from groq import Groq
 from sqlalchemy.orm import Session
-
+from orders import extract_order_number, find_order
 from models import Messages
 from retrieval import find_info
 
@@ -110,6 +110,11 @@ def build_history(db: Session, conversation_id: int, user_message: str) -> list[
     # From the example above, you see that the AI need to know previous messages inorder for it to know what book number 5 is. 
     prev_user = [m.text for m in rows if m.role == "user"][-1:]
     store_info = find_info(db, " ".join(prev_user + [user_message]))
+    order_number = extract_order_number(user_message)
+
+    if (order_number):
+        order_info = find_order(db, order_number)
+        store_info += f"Order Number: {order_info}"
 
     history = [{"role": "system", "content": f"{SYSTEM_PROMPT}\n\nSTORE INFO:\n{store_info}"}]
     for m in rows:

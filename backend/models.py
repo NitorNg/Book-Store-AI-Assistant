@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 import uuid
 from sqlalchemy import ForeignKey, String, Text, Boolean
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 def utcnow():
@@ -25,11 +25,12 @@ class Policy(Base):
 
 class Orders(Base):
     __tablename__ = "orders"
-    user_id: Mapped[int] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
     id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
+    customer_phone : Mapped[str] = mapped_column(String(9))
     order_number: Mapped[str] = mapped_column(String(50), unique=True)
-    customer_phone: Mapped[str] = mapped_column(String(30))
     shipping_status: Mapped[str]
+    order_items: Mapped[list["OrderItem"]] = relationship(back_populates = "order")
 
 class Conversation(Base):
     __tablename__ = "conversation"
@@ -50,8 +51,9 @@ class OrderItem(Base):
     __tablename__ = "order_items"
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"))
-    book_id: Mapped[int] = mapped_column(ForeignKey("books.id"))
+    book_title: Mapped[int] = mapped_column(ForeignKey("books.title"))
     quantity: Mapped[int] = mapped_column(default=1)
+    order : Mapped["Orders"] = relationship(back_populates = "order_items")
 
 class User(Base):
     __tablename__ = "users"
