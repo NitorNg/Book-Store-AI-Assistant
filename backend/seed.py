@@ -273,14 +273,14 @@ POLICIES = [
      "Lost or stolen gift cards cannot be replaced, so keep the code in a safe place."),
 ]
 
-# order_number, customer_phone, shipping_status, [(book title, quantity), ...]
+# order_number,user_id, customer_phone, shipping_status, [(book title, quantity), ...]
 ORDERS = [
-    ("BK1001", "012345678", "shipped",    [("Dune", 1), ("Atomic Habits", 1)]),
-    ("BK1002", "098765432", "processing", [("Emma", 2)]),
-    ("BK1003", "012987654", "shipped",    [("The Silent Patient", 1), ("Gone Girl", 1), ("Sapiens", 1)]),
-    ("BK1004", "085112233", "processing", [("Pride and Prejudice", 1)]),
-    ("BK1005", "077654321", "shipped",    [("The Name of the Wind", 1)]),
-    ("BK1006", "010203040", "processing", [("Dune", 2), ("Sapiens", 1)]),
+    ("BK1001", "923b3599-0610-44c7-988e-1923279b6b9b", "012345678", "processing",    [("Dune", 1), ("Atomic Habits", 1)]),
+    ("BK1002", "0f65fdec-01b1-4ed0-81bd-5962567d943c", "098765432", "processing", [("Emma", 2)]),
+    ("BK1003", "c5ebd8e7-a8a7-412c-9c84-069dc05227e9" ,"012987654", "shipped",    [("The Silent Patient", 1), ("Gone Girl", 1), ("Sapiens", 1)]),
+    ("BK1004", "098d1101-8e75-4f05-8bcb-d2b386036d2c", "085112233", "processing", [("Pride and Prejudice", 1)]),
+    ("BK1005", "ec6d89fc-58e3-4670-b60b-823d0d32f86e", "077654321", "shipped",    [("The Name of the Wind", 1)]),
+    ("BK1006", "b4cbeb25-dee1-47cc-bb90-ae0791ef4ccc", "010203040", "processing", [("Dune", 2), ("Sapiens", 1)]),
 ]
 
 
@@ -302,14 +302,14 @@ def seed():
         for topic, content in POLICIES:
             db.add(Policy(topic=topic, content=content))
 
-        for order_number, phone, status, _ in ORDERS:
-            db.add(Orders(order_number=order_number, customer_phone=phone,
-                          shipping_status=status))
+        for order_number, user_id, phone, status, _ in ORDERS:
+            db.add(Orders(order_number=order_number, user_id=user_id,customer_phone=phone,
+                          shipping_status=status,))
 
         db.commit()
 
         # Look up generated ids, then add the order items
-        for order_number, _, _, items in ORDERS:
+        for order_number, _, _, _, items in ORDERS:
             order = db.query(Orders).filter(Orders.order_number == order_number).first()
             for title, quantity in items:
                 book = db.query(Book).filter(Book.title == title).first()

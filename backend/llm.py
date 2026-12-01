@@ -92,7 +92,7 @@ def ask_llm(message: str, history) -> str:
     return completion.choices[0].message.content
 
 # Connect last twenty messages history to the retrieval.py
-def build_history(db: Session, conversation_id: int, user_message: str) -> list[dict]:
+def build_history(db: Session, conversation_id: int, user_message: str, user_id: str) -> list[dict]:
     """Get store info from the DB and build the history to send to ask_llm."""
     rows = (
         db.query(Messages)
@@ -113,7 +113,7 @@ def build_history(db: Session, conversation_id: int, user_message: str) -> list[
     order_number = extract_order_number(user_message)
 
     if (order_number):
-        order_info = find_order(db, order_number)
+        order_info = find_order(db, order_number, user_id)
         store_info += f"Order Number: {order_info}"
 
     history = [{"role": "system", "content": f"{SYSTEM_PROMPT}\n\nSTORE INFO:\n{store_info}"}]

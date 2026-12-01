@@ -66,7 +66,7 @@ def sendMessage(
     # history = [{"role": m.role, "content": m.text} for m in messages_rows[-10:]]
     # history.append({"role": "user", "content": req.message  })
 
-    history = build_history(db, conv.id, req.message)
+    history = build_history(db, conv.id, req.message, user_id)
     print(history)
     reply = ask_llm(req.message, history)
 

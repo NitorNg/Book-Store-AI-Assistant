@@ -15,7 +15,7 @@ function App() {
       <div className="flex flex-col justify-between w-120 h-190 bg-white rounded-3xl overflow-hidden">
         {/*     FIRST    */}
         <div className="flex justify-start items-center w-full h-25 bg-linear-to-r from-[#2F5233] to-[#3F6B43] mx-auto gap-3 pl-4">
-          <img src="./public/lexi.png" className="w-15 bg-white rounded-full"></img>
+          <img src="/lexi.png" className="w-15 bg-white rounded-full"></img>
 
           <div className="flex flex-col">
           <span className="text-white font-base text-xl font-semibold">Lexi</span>
