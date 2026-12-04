@@ -35,7 +35,7 @@ function App() {
 
                 {m.role == "assistant" ? 
               <div> 
-                <img src="./public/lexi.png" className="w-11"></img>
+                <img src="/lexi.png" className="w-11"></img>
               </div> : ""}
 
               <div

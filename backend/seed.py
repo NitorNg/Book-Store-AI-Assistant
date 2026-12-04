@@ -252,25 +252,21 @@ BOOKS = [
 # topic, content (2-3 sentences, specific numbers)
 POLICIES = [
     ("returns",
-     "Items can be returned within 30 days of delivery if they are unread and in their original condition, with the receipt or order number. "
-     "Refunds go back to the original payment method within 5 to 7 business days after we receive the return. "
-     "Return shipping is free for damaged or incorrect items, but other returns cost a flat $4.00 deducted from the refund."),
+     "Items can be returned within 3 days of delivery if they are unread and in their original condition, with the receipt or order number. "
+     "Refunds or exchanges are only offered if the item was damaged during delivery or if there was a mistake on our part."),
     ("shipping",
-     "Standard shipping costs $3.00 within Phnom Penh and arrives in 1 to 3 business days, and $5.00 to other provinces, arriving in 3 to 6 business days. "
-     "Orders over $25.00 ship free anywhere in Cambodia. "
+     "Standard shipping costs $2.00 anywhere in Cambodia, arriving the next business day within Phnom Penh and in 1 to 2 business days to other provinces. "
+     "Orders over $50.00 qualify for free shipping anywhere in Cambodia. "
      "Orders are processed within 1 business day and a tracking number is sent by email once the order ships."),
     ("hours",
      "Our online store accepts orders 24 hours a day, 7 days a week. "
-     "Customer support is available Monday to Saturday from 9:00 AM to 6:00 PM and is closed on Sundays and public holidays. "
-     "Messages sent outside those hours are answered the next business day."),
+     "Customer support is available every day from 9:00 AM to 6:00 PM. "
+     "Messages sent outside those hours are answered the next day."),
     ("payment",
-     "We accept Visa, Mastercard, ABA Pay and cash on delivery. "
-     "Cash on delivery is available for orders under $50.00 and carries a $1.00 handling fee. "
-     "Card payments are charged securely when the order is placed."),
-    ("gift cards",
-     "Gift cards are sold in $10, $25, $50 and $100 amounts and never expire. "
-     "A gift card balance can be combined with another payment method at checkout. "
-     "Lost or stolen gift cards cannot be replaced, so keep the code in a safe place."),
+     "We accept ABA Pay and cash on delivery with no extra handling fees."),
+    ("membership",
+     "Customers who spend $100.00 or more in a single order or through combined receipts receive an exclusive membership card. "
+     "The membership card gives 10% off all purchases for 1 year."),
 ]
 
 # order_number,user_id, customer_phone, shipping_status, [(book title, quantity), ...]
